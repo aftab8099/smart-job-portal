@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+# Env files — NEVER commit a real .env (backend/.env has the live JWT secret)
+**/.env
+**/.env.local
+!**/.env.example
+# Build output
+dist/
+build/
+# Logs
+*.log
+# Local tunnel binary (downloaded for the temporary demo, not part of the project)
+cloudflared
+# Uploaded resumes (local files, lost on redeploy anyway — see docs/DEPLOY.md)
+backend/uploads/resumes/*
+!backend/uploads/resumes/.gitkeep
+# OS / editor
+.DS_Store
