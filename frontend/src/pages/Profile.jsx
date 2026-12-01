@@ -13,17 +13,40 @@ export default function Profile() {
     try { const d = await api('/api/profile/resume', { method: 'POST', body: fd, isForm: true }); setMsg(`Uploaded: ${d.filename}`); load(); }
     catch (e2) { setMsg(e2.message); }
   };
+  const uploaded = msg.startsWith('Uploaded');
   return (
-    <div className="max-w-xl mx-auto p-4"><div className="bg-white p-6 rounded shadow">
-      <h1 className="text-2xl font-bold mb-2">My Profile</h1>
-      <p><b>Name:</b> {user?.name}</p><p><b>Email:</b> {user?.email}</p><p><b>Role:</b> {user?.role}</p>
-      <h2 className="text-lg font-bold mt-5 mb-2">Resume (PDF, max 5MB)</h2>
-      {resume?.filename && <p className="mb-2">Current resume: <a className="text-blue-700 underline" href={resume.url} target="_blank" rel="noreferrer">{resume.filename}</a> — you must upload a resume before you can apply to jobs.</p>}
-      <form onSubmit={upload} className="space-y-3">
-        <input type="file" accept="application/pdf" onChange={(e) => setFile(e.target.files[0])} className="w-full border p-2 rounded" />
-        <button className="bg-blue-700 text-white px-4 py-2 rounded">Upload Resume</button>
-      </form>
-      {msg && <p className="bg-blue-100 p-2 rounded mt-3">{msg}</p>}
-    </div></div>
+    <div className="max-w-xl mx-auto px-4 py-8">
+      <div className="card overflow-hidden">
+        <div className="bg-gradient-to-br from-indigo-600 to-violet-600 px-6 py-6 text-white flex items-center gap-4">
+          <span className="w-16 h-16 rounded-2xl bg-white/20 ring-1 ring-white/30 grid place-items-center text-2xl font-extrabold">{user?.name?.[0]?.toUpperCase() || 'U'}</span>
+          <div>
+            <h1 className="text-xl font-extrabold tracking-tight">{user?.name}</h1>
+            <p className="text-indigo-100 text-sm">{user?.email}</p>
+            <span className="badge bg-white/15 text-white ring-1 ring-inset ring-white/25 mt-1.5">{user?.role}</span>
+          </div>
+        </div>
+        <div className="p-6">
+          <h2 className="font-bold text-slate-900">Resume <span className="text-sm font-medium text-slate-400">(PDF, max 5MB)</span></h2>
+          {resume?.filename ? (
+            <div className="alert-success mt-3 flex items-center justify-between gap-2 flex-wrap">
+              <span>Current resume: <a className="font-semibold underline" href={resume.url} target="_blank" rel="noreferrer">{resume.filename}</a></span>
+              <span className="badge badge-green">Uploaded ✓</span>
+            </div>
+          ) : (
+            <p className="alert-info mt-3">No resume uploaded yet — you must upload a resume before you can apply to jobs.</p>
+          )}
+          <form onSubmit={upload} className="space-y-3 mt-5">
+            <label className="block border-2 border-dashed border-slate-200 hover:border-brand-300 rounded-2xl p-5 text-center cursor-pointer transition-colors bg-slate-50">
+              <span className="text-2xl">📄</span>
+              <span className="block text-sm font-semibold text-slate-700 mt-1">{file ? file.name : 'Choose a PDF file'}</span>
+              <span className="block text-xs text-slate-400 mt-0.5">PDF only, up to 5MB</span>
+              <input type="file" accept="application/pdf" onChange={(e) => setFile(e.target.files[0])} className="hidden" />
+            </label>
+            <button className="btn-primary w-full">Upload Resume</button>
+          </form>
+          {msg && <p className={`${uploaded ? 'alert-success' : 'alert-info'} mt-4`}>{msg}</p>}
+        </div>
+      </div>
+    </div>
   );
 }
